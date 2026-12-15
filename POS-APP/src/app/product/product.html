@@ -1,0 +1,75 @@
+<div class="shop">
+
+  <header>
+    <div>
+      <h1>🛍️ TechHub</h1>
+      <p>Upgrade your everyday essentials.</p>
+    </div>
+
+    <div class="cart-badge">
+      🛒 Cart: {{ cartCount }}
+    </div>
+  </header>
+
+  <div class="content">
+
+    <h2>Explore Our Products</h2>
+    <p class="subtitle">Find your next favorite tech accessory.</p>
+
+    <input
+      type="text"
+      placeholder="Search products..."
+      (input)="searchProduct($event)"
+    >
+
+    <div class="products">
+
+      @for (product of filteredProducts; track product.id) {
+        <div class="product-card">
+
+          <div class="product-icon">
+            {{ product.icon }}
+          </div>
+
+          <h3>{{ product.name }}</h3>
+
+          <p class="price">₱{{ product.price }}</p>
+
+          <button (click)="addToCart(product)">
+            + Add to Cart
+          </button>
+
+        </div>
+      } @empty {
+        <p>No products found.</p>
+      }
+
+    </div>
+
+    @if (message) {
+      <p class="message">{{ message }}</p>
+    }
+
+    <div class="cart-summary">
+
+      <div>
+        <p>Cart Total · {{ cartCount }} items</p>
+        <h2>₱{{ total }}</h2>
+      </div>
+
+      <button
+        class="clear-btn"
+        (click)="clearCart()"
+        [disabled]="cartCount === 0">
+        Clear Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <footer>
+    TechHub © 2026 | Event Driven Programming
+  </footer>
+
+</div>
